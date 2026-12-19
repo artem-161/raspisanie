@@ -1,6 +1,6 @@
 // Офлайн-оболочка. Сначала сеть (обновления приходят сами), без интернета — кэш.
 // VERSION поднимать при каждом изменении файлов.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `raspisanie-${VERSION}`;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
