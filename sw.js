@@ -1,6 +1,6 @@
 // Офлайн-оболочка. Сначала сеть (обновления приходят сами), без интернета — кэш.
 // VERSION поднимать при каждом изменении файлов.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `raspisanie-${VERSION}`;
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
@@ -21,7 +21,8 @@ const fromCache = (req) => caches.match(req, { ignoreSearch: true }).then((r) =>
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  const net = fetch(req).then((res) => {
+  // no-cache: сверяемся с сервером, иначе GitHub Pages до 10 минут отдаёт старые файлы
+  const net = fetch(req.url, { cache: 'no-cache' }).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;
   });
